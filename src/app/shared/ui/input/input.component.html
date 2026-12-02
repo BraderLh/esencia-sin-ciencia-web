@@ -1,0 +1,33 @@
+<div class="input-field" [class.input-field--invalid]="error() !== null">
+  <label class="input-field__label" [for]="inputId()">
+    {{ label() }}
+    @if (required()) {
+      <span aria-hidden="true"> *</span>
+      <span class="visually-hidden"> obligatorio</span>
+    }
+  </label>
+
+  <input
+    class="input-field__control"
+    [id]="inputId()"
+    [type]="type()"
+    [name]="name()"
+    [autocomplete]="autocomplete()"
+    [placeholder]="placeholder()"
+    [value]="value()"
+    [disabled]="isDisabled()"
+    [required]="required()"
+    [attr.aria-invalid]="error() !== null"
+    [attr.aria-describedby]="describedBy()"
+    (input)="updateValue($event)"
+    (blur)="markTouched()"
+  />
+
+  @if (hint(); as hintText) {
+    <p class="input-field__hint" [id]="hintId()">{{ hintText }}</p>
+  }
+
+  @if (error(); as errorText) {
+    <p class="input-field__error" [id]="errorId()" role="alert">{{ errorText }}</p>
+  }
+</div>

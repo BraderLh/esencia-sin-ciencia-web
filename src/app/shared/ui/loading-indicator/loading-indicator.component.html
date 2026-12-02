@@ -1,0 +1,8 @@
+<div [class]="classes()" role="status">
+  <span class="loading-indicator__spinner" aria-hidden="true"></span>
+  @if (showLabel()) {
+    <span class="loading-indicator__label">{{ text() }}</span>
+  } @else {
+    <span class="visually-hidden">{{ text() }}</span>
+  }
+</div>

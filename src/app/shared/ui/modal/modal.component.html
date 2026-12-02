@@ -1,0 +1,26 @@
+<dialog
+  #dialog
+  class="modal"
+  [attr.aria-labelledby]="headingId"
+  (cancel)="handleCancel($event)"
+  (close)="handleClose()"
+>
+  <section class="modal__surface">
+    <header class="modal__header">
+      <h2 [id]="headingId">{{ title() }}</h2>
+      @if (dismissible()) {
+        <button class="modal__close" type="button" aria-label="Cerrar diálogo" (click)="close()">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      }
+    </header>
+    <div class="modal__body">
+      <ng-content />
+    </div>
+    <footer class="modal__footer">
+      <ng-content select="[modal-actions]" />
+    </footer>
+  </section>
+</dialog>

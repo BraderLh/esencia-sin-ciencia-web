@@ -1,0 +1,66 @@
+:host {
+  display: block;
+}
+
+.input-field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.input-field__label {
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 750;
+}
+
+.input-field__control {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.6875rem 0.8125rem;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+
+  &::placeholder {
+    color: #77827b;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: #aa9c90;
+  }
+
+  &:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.1875rem rgb(32 84 67 / 18%);
+    outline: 0;
+  }
+
+  &:disabled {
+    color: var(--color-ink-muted);
+    background: var(--color-surface-muted);
+    cursor: not-allowed;
+  }
+}
+
+.input-field__hint,
+.input-field__error {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.input-field__hint {
+  color: var(--color-ink-muted);
+}
+
+.input-field__error {
+  color: var(--color-danger);
+  font-weight: 650;
+}
+
+.input-field--invalid .input-field__control {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 0.1875rem rgb(165 43 50 / 13%);
+}

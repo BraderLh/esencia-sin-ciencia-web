@@ -1,0 +1,24 @@
+<section class="empty-state">
+  <span class="empty-state__icon" aria-hidden="true">{{ icon() }}</span>
+  <div>
+    <h2 class="empty-state__title">{{ title() }}</h2>
+    <p class="empty-state__description">{{ description() }}</p>
+  </div>
+  @if (actionLabel(); as label) {
+    <button
+      class="empty-state__action"
+      type="button"
+      [disabled]="actionLoading()"
+      [attr.aria-busy]="actionLoading()"
+      (click)="actionRequested.emit()"
+    >
+      @if (actionLoading()) {
+        <span class="empty-state__spinner" aria-hidden="true"></span>
+      }
+      {{ actionLoading() ? actionLoadingLabel() : label }}
+    </button>
+  }
+  @if (actionFeedback(); as feedback) {
+    <p class="empty-state__feedback" role="status">{{ feedback }}</p>
+  }
+</section>

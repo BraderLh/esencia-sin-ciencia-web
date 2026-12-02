@@ -1,0 +1,134 @@
+<main id="main-content" class="foundation">
+  <section class="foundation__hero">
+    <div class="page-container">
+      <p class="eyebrow">Esencia sin Ciencia</p>
+      <h1>Fundación visual</h1>
+      <p class="foundation__lead">
+        Paleta, componentes y estados reutilizables para una experiencia de belleza y cuidado personal
+        sobria, cálida y accesible.
+      </p>
+      <p class="foundation__notice" aria-live="polite">{{ feedback() }}</p>
+    </div>
+  </section>
+
+  <div class="page-container foundation__content">
+    <section class="foundation__section" aria-labelledby="palette-title">
+      <div class="foundation__section-heading">
+        <p class="eyebrow">01 · identidad</p>
+        <h2 id="palette-title">Paleta de color</h2>
+      </div>
+      <div class="palette">
+        <article class="palette__swatch palette__swatch--canvas"><span>Marfil</span><code>#FFF9F5</code></article>
+        <article class="palette__swatch palette__swatch--primary"><span>Verde bosque</span><code>#205443</code></article>
+        <article class="palette__swatch palette__swatch--accent"><span>Terracota</span><code>#B65039</code></article>
+        <article class="palette__swatch palette__swatch--berry"><span>Rosa arcilla</span><code>#843557</code></article>
+      </div>
+    </section>
+
+    <section class="foundation__section" aria-labelledby="actions-title">
+      <div class="foundation__section-heading">
+        <p class="eyebrow">02 · acciones</p>
+        <h2 id="actions-title">Botones y estados</h2>
+      </div>
+      <div class="demo-panel">
+        <div class="demo-actions">
+          <app-button (clicked)="showFeedback('Acción principal activada.')">Descubrir productos</app-button>
+          <app-button variant="secondary" (clicked)="showFeedback('Acción secundaria activada.')">Ver categorías</app-button>
+          <app-button variant="tertiary">Guardar para después</app-button>
+          <app-button variant="danger">Eliminar</app-button>
+          <app-button [loading]="true">Procesando</app-button>
+        </div>
+        <div class="badge-row" aria-label="Ejemplos de estado">
+          <app-status-badge tone="success">Disponible</app-status-badge>
+          <app-status-badge tone="warning">Bajo stock</app-status-badge>
+          <app-status-badge tone="danger">No disponible</app-status-badge>
+          <app-status-badge tone="info">Nuevo</app-status-badge>
+          <app-status-badge>En borrador</app-status-badge>
+        </div>
+      </div>
+    </section>
+
+    <section class="foundation__section" aria-labelledby="form-title">
+      <div class="foundation__section-heading">
+        <p class="eyebrow">03 · formularios</p>
+        <h2 id="form-title">Campos con contexto y validación</h2>
+      </div>
+      <div class="form-demo">
+        <app-input
+          [formControl]="email"
+          label="Correo electrónico"
+          type="email"
+          autocomplete="email"
+          placeholder="nombre@correo.com"
+          hint="Usaremos este correo únicamente para contactarte sobre tu cuenta."
+          [required]="true"
+        />
+        <app-input
+          label="Código postal"
+          placeholder="Ingresa tu código"
+          error="Revisa este campo antes de continuar."
+          [required]="true"
+        />
+      </div>
+    </section>
+
+    <section class="foundation__section" aria-labelledby="feedback-title">
+      <div class="foundation__section-heading">
+        <p class="eyebrow">04 · retroalimentación</p>
+        <h2 id="feedback-title">Carga, vacío y error</h2>
+      </div>
+      <div class="feedback-grid">
+        <article class="demo-panel">
+          <h3>Carga accesible</h3>
+          <app-loading-indicator text="Buscando productos" />
+          <app-skeleton [rows]="3" />
+        </article>
+        <app-empty-state
+          title="Aún no hay favoritos"
+          description="Cuando guardes productos, aparecerán aquí para encontrarlos fácilmente."
+          actionLabel="Explorar catálogo"
+          [actionLoading]="emptyActionLoading()"
+          [actionFeedback]="emptyActionFeedback()"
+          (actionRequested)="exploreCatalog()"
+        />
+      </div>
+      <app-error-state
+        correlationId="ESC-DEMO-001"
+        [retryLoading]="retryActionLoading()"
+        [retryFeedback]="retryActionFeedback()"
+        (retry)="retryRequest()"
+      />
+    </section>
+
+    <section class="foundation__section" aria-labelledby="table-title">
+      <div class="foundation__section-heading">
+        <p class="eyebrow">05 · datos</p>
+        <h2 id="table-title">Tabla adaptable</h2>
+      </div>
+      <app-data-table
+        caption="Ejemplo de tabla administrativa adaptable"
+        [columns]="tableColumns"
+        [rows]="tableRows"
+      />
+    </section>
+
+    <section class="foundation__section foundation__section--last" aria-labelledby="modal-title">
+      <div class="foundation__section-heading">
+        <p class="eyebrow">06 · diálogo</p>
+        <h2 id="modal-title">Modal nativo</h2>
+      </div>
+      <div class="demo-panel demo-panel--inline">
+        <p>Utiliza el elemento HTML <code>dialog</code>, permite cerrar con Escape y devuelve el foco al disparador.</p>
+        <app-button (clicked)="openModal()">Abrir demostración</app-button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<app-modal title="Guardado para después" (closed)="onModalClosed()">
+  <p>Este diálogo es una muestra de la interacción que usarán las acciones que requieren confirmación.</p>
+  <div modal-actions class="modal-actions">
+    <app-button variant="tertiary" (clicked)="showFeedback('Acción cancelada.')">Cancelar</app-button>
+    <app-button (clicked)="showFeedback('Acción confirmada en modo demostración.')">Confirmar</app-button>
+  </div>
+</app-modal>

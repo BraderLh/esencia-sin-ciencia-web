@@ -1,0 +1,34 @@
+@if (href(); as link) {
+  <a
+    [class]="classes()"
+    [href]="link"
+    [attr.aria-busy]="loading()"
+    [attr.aria-disabled]="isDisabled()"
+    [attr.tabindex]="isDisabled() ? -1 : null"
+    (click)="onAnchorClick($event)"
+  >
+    @if (loading()) {
+      <span class="ui-button__spinner" aria-hidden="true"></span>
+    }
+    <span class="ui-button__content"><ng-content /></span>
+    @if (loading()) {
+      <span class="visually-hidden">Cargando</span>
+    }
+  </a>
+} @else {
+  <button
+    [class]="classes()"
+    [type]="type()"
+    [disabled]="isDisabled()"
+    [attr.aria-busy]="loading()"
+    (click)="onButtonClick($event)"
+  >
+    @if (loading()) {
+      <span class="ui-button__spinner" aria-hidden="true"></span>
+    }
+    <span class="ui-button__content"><ng-content /></span>
+    @if (loading()) {
+      <span class="visually-hidden">Cargando</span>
+    }
+  </button>
+}

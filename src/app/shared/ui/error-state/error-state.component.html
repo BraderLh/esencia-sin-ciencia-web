@@ -1,0 +1,25 @@
+<section class="error-state" role="alert">
+  <span class="error-state__icon" aria-hidden="true">!</span>
+  <div>
+    <h2 class="error-state__title">{{ title() }}</h2>
+    <p class="error-state__description">{{ description() }}</p>
+    @if (correlationId(); as reference) {
+      <p class="error-state__reference">Código de referencia: <code>{{ reference }}</code></p>
+    }
+  </div>
+  <button
+    class="error-state__action"
+    type="button"
+    [disabled]="retryLoading()"
+    [attr.aria-busy]="retryLoading()"
+    (click)="retry.emit()"
+  >
+    @if (retryLoading()) {
+      <span class="error-state__spinner" aria-hidden="true"></span>
+    }
+    {{ retryLoading() ? retryLoadingLabel() : retryLabel() }}
+  </button>
+  @if (retryFeedback(); as feedback) {
+    <p class="error-state__feedback" role="status">{{ feedback }}</p>
+  }
+</section>

@@ -1,0 +1,31 @@
+<div class="data-table__scroll">
+  <table class="data-table">
+    <caption>{{ caption() }}</caption>
+    <thead>
+      <tr>
+        @for (column of columns(); track column.key) {
+          <th [class.data-table__align-end]="column.align === 'end'" scope="col">{{ column.label }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track $index) {
+        <tr>
+          @for (column of columns(); track column.key) {
+            <td
+              [attr.data-label]="column.label"
+              [class.data-table__cell--primary]="column.emphasis === 'primary'"
+              [class.data-table__align-end]="column.align === 'end'"
+            >
+              {{ displayValue(row, column) }}
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td class="data-table__empty" [attr.colspan]="columns().length">{{ emptyMessage() }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

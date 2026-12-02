@@ -1,0 +1,6 @@
+<div class="skeleton" [class.skeleton--card]="kind() === 'card'" aria-hidden="true">
+  @for (slot of slots(); track slot) {
+    <span class="skeleton__item"></span>
+  }
+</div>
+<span class="visually-hidden">Cargando contenido</span>
